@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Rivera – Data Scientist</title>
+<meta name="description" content="Portfolio of Alex Rivera, a data scientist building forecasting, experimentation and NLP systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #13151b;
+  --surface: #1b1f28;
+  --line: #2c3240;
+  --text: #e8e3d4;
+  --muted: #9097a8;
+  --accent: #b794f6;
+  --nav-h: 64px;
+  --font: "Courier Prime", "Courier New", Courier, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 1.0625rem; line-height: 1.7;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+/* Navigation */
+.nav {
+  position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+  background: rgba(19, 21, 27, .92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.brand { font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+.brand span { color: var(--accent); }
+.menu { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.menu > li { position: relative; }
+.menu a, .menu button.tab {
+  display: block; padding: .55rem .9rem; border-radius: 4px;
+  color: var(--muted); text-decoration: none; font: inherit; font-size: 1rem;
+  background: none; border: 0; cursor: pointer;
+}
+.menu a:hover, .menu button.tab:hover, .has-dropdown.open > button.tab { color: var(--text); background: var(--surface); }
+.menu a.active { color: var(--accent); }
+.caret { display: inline-block; margin-left: .3rem; transition: transform .2s; }
+.has-dropdown.open .caret { transform: rotate(180deg); }
+
+.dropdown {
+  display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 21rem;
+  list-style: none; margin: 0; padding: .4rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.has-dropdown.open .dropdown { display: block; }
+@media (hover: hover) and (min-width: 761px) {
+  .has-dropdown:hover .dropdown { display: block; }
+  .has-dropdown:hover > button.tab { color: var(--text); background: var(--surface); }
+}
+.dropdown a { padding: .6rem .8rem; color: var(--text); }
+.dropdown a small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.dropdown a:hover { background: var(--bg); }
+.dropdown a:hover strong { color: var(--accent); }
+
+.burger { display: none; background: none; border: 1px solid var(--line); color: var(--text);
+  border-radius: 6px; width: 42px; height: 42px; cursor: pointer; }
+.burger span, .burger span::before, .burger span::after {
+  display: block; width: 18px; height: 2px; background: currentColor; margin: auto; position: relative; transition: .2s;
+}
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -6px; } .burger span::after { top: 6px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+.burger[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+/* Hero */
+.hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3.5rem, 9vw, 6.5rem); border-bottom: 1px solid var(--line); }
+.hero .hello { color: var(--muted); margin: 0 0 1rem; }
+.hero h1 { font-size: clamp(2rem, 6.2vw, 3.9rem); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 1.5rem; max-width: 18ch; min-height: 2.3em; }
+.cursor { display: inline-block; width: .55ch; height: 1em; background: var(--accent); vertical-align: -.12em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero p.bio { max-width: 58ch; color: var(--text); margin: 0 0 2.25rem; }
+.hero p.bio em { color: var(--accent); font-style: normal; }
+.actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+.btn { padding: .8rem 1.3rem; border: 1px solid var(--accent); border-radius: 4px; text-decoration: none; font-weight: 700; }
+.btn.primary { background: var(--accent); color: #160c2a; }
+.btn.primary:hover { background: #cdb4fa; }
+.btn.ghost { color: var(--accent); }
+.btn.ghost:hover { background: rgba(183, 148, 246, .12); }
+
+/* Sections */
+section { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); letter-spacing: -.02em; margin: 0 0 .6rem; }
+.lead { color: var(--muted); max-width: 55ch; margin: 0 0 2.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: 1.25rem; }
+.card { display: block; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; transition: border-color .2s; }
+.card:hover { border-color: var(--accent); }
+.card h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.card p { margin: 0 0 1rem; color: var(--muted); font-size: .98rem; line-height: 1.6; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags span { font-size: .85rem; color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 0 .5rem; }
+
+#about { border-top: 1px solid var(--line); }
+.about-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.3fr 1fr; }
+.about-grid p { margin: 0 0 1rem; max-width: 56ch; }
+.skills { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); padding-left: 1.25rem; }
+.skills li { margin-bottom: 1rem; }
+.skills b { display: block; color: var(--accent); }
+.skills span { color: var(--muted); font-size: .98rem; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); background: var(--surface); padding: 3.5rem 0 2.5rem; }
+footer h2 { margin-bottom: .5rem; }
+footer p { color: var(--muted); margin: 0 0 1.5rem; max-width: 50ch; }
+.links { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 2.5rem; }
+.links a { padding: .7rem 1.2rem; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; display: inline-flex; gap: .6rem; align-items: center; }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.links svg { width: 20px; height: 20px; fill: currentColor; }
+.copy { font-size: .9rem; color: var(--muted); margin: 0; }
+
+/* Mobile */
+@media (max-width: 760px) {
+  .burger { display: block; }
+  .menu {
+    display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.25rem 1rem;
+    background: var(--bg); border-bottom: 1px solid var(--line); max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
+  }
+  .menu.open { display: flex; }
+  .menu a, .menu button.tab { padding: .85rem .6rem; width: 100%; text-align: left; }
+  .dropdown { position: static; min-width: 0; box-shadow: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; margin: 0 0 .4rem .6rem; background: transparent; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero h1 { min-height: 3.4em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+  .caret, .burger span, .burger span::before, .burger span::after { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">alex<span>.</span>rivera</a>
+    <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li class="has-dropdown">
+        <button class="tab" aria-expanded="false" aria-haspopup="true">Projects<span class="caret" aria-hidden="true">▾</span></button>
+        <ul class="dropdown">
+          <li><a href="projects/churn-forecasting.html"><strong>Churn forecasting</strong><small>Survival models for a subscription business</small></a></li>
+          <li><a href="projects/ab-testing-engine.html"><strong>A/B testing engine</strong><small>Sequential tests with fewer wasted weeks</small></a></li>
+          <li><a href="projects/support-ticket-nlp.html"><strong>Support ticket NLP</strong><small>Routing and summarizing 40k tickets a month</small></a></li>
+          <li><a href="#projects"><strong>See all projects</strong><small>Jump to the overview on this page</small></a></li>
+        </ul>
+      </li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home" style="padding-top:clamp(4rem,12vw,9rem)">
+    <div class="wrap">
+      <p class="hello">Hi, I’m Alex Rivera, a data scientist.</p>
+      <h1><span id="typed" data-text="I turn messy data into decisions people trust."></span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="bio">Six years building forecasting, experimentation and language models for product teams. I care about <em>clear questions</em>, honest error bars and models that still work six months after launch.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Selected projects</h2>
+      <p class="lead">Three recent builds, each with its own write-up covering the problem, method and result.</p>
+      <div class="grid">
+        <a class="card" href="projects/churn-forecasting.html">
+          <h3>Churn forecasting</h3>
+          <p>Cut surprise cancellations by 18% using survival analysis and a weekly risk score for the retention team.</p>
+          <div class="tags"><span>Python</span><span>lifelines</span><span>SQL</span></div>
+        </a>
+        <a class="card" href="projects/ab-testing-engine.html">
+          <h3>A/B testing engine</h3>
+          <p>Sequential testing framework that shortened the average experiment from 21 days to 12.</p>
+          <div class="tags"><span>Bayesian</span><span>R</span><span>Airflow</span></div>
+        </a>
+        <a class="card" href="projects/support-ticket-nlp.html">
+          <h3>Support ticket NLP</h3>
+          <p>Fine-tuned transformer that routes tickets and drafts summaries, saving agents about 6 hours a week.</p>
+          <div class="tags"><span>PyTorch</span><span>Hugging Face</span><span>FastAPI</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About</h2>
+        <p>I started in applied statistics and moved into product analytics, where I learned that most good models begin as a better question.</p>
+        <p>Today I work across the whole loop: framing the problem, building the pipeline, shipping the model and explaining what it does to the people who use it.</p>
+        <p>Away from the keyboard I trail run, bake sourdough and referee youth soccer.</p>
+      </div>
+      <ul class="skills">
+        <li><b>Modeling</b><span>Forecasting, survival analysis, NLP, causal inference</span></li>
+        <li><b>Tools</b><span>Python, R, SQL, dbt, Airflow, PyTorch</span></li>
+        <li><b>Delivery</b><span>Dashboards, docs and workshops for non-technical teams</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p>Open to data science roles and consulting projects. Message me on LinkedIn or browse the code on GitHub.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/your-handle" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <p class="copy">© 2026 Alex Rivera</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('menu');
+  var dd = document.querySelector('.has-dropdown');
+  var tab = dd.querySelector('button.tab');
+
+  function setDropdown(open) {
+    dd.classList.toggle('open', open);
+    tab.setAttribute('aria-expanded', String(open));
+  }
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    if (!open) setDropdown(false);
+  }
+
+  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  tab.addEventListener('click', function (e) { e.stopPropagation(); setDropdown(!dd.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDropdown(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setDropdown(false); setMenu(false); tab.blur(); }
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { setDropdown(false); if (window.innerWidth <= 760) setMenu(false); }
+  });
+
+  // Active tab highlight while scrolling
+  var links = { home: menu.querySelector('a[href="#home"]'), about: menu.querySelector('a[href="#about"]') };
+  var sections = ['home', 'about'].map(function (id) { return document.getElementById(id); });
+  function onScroll() {
+    var y = window.scrollY + 120, current = 'home';
+    if (y >= sections[1].offsetTop) current = 'about';
+    else if (y >= document.getElementById('projects').offsetTop) current = null;
+    links.home.classList.toggle('active', current === 'home');
+    links.about.classList.toggle('active', current === 'about');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Typewriter headline
+  var el = document.getElementById('typed');
+  var text = el.dataset.text, i = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { el.textContent = text; return; }
+  (function type() {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(type, 45 + Math.random() * 45);
+  })();
+})();
+</script>
+</body>
+</html>
